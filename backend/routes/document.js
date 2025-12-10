@@ -71,7 +71,6 @@ route.get("/:id", async(req, res) => {
       return res.status(404).json({error: 'Document not found'});
     }
     const filePath = path.join(__dirname, "..", "uploads", document.filename);
-    // res.json(document);
     return res.download(filePath, document.filename, (err) => {
       if (err) {
         console.log("Download error: ", err);

@@ -9,79 +9,6 @@ interface Document {
   created_at: string;
 }
 
-// const documents = [
-//   {
-//     name: 'Prescription.pdf',
-//     size: '240 KB',
-//     uploadedOn: '2025-01-14',
-//   },
-//   {
-//     name: 'Blood_Test_Report.pdf',
-//     size: '530 KB',
-//     uploadedOn: '2025-01-10',
-//   },
-//   {
-//     name: 'Prescription.pdf',
-//     size: '240 KB',
-//     uploadedOn: '2025-01-14',
-//   },
-//   {
-//     name: 'Blood_Test_Report.pdf',
-//     size: '530 KB',
-//     uploadedOn: '2025-01-10',
-//   },
-//   {
-//     name: 'Prescription.pdf',
-//     size: '240 KB',
-//     uploadedOn: '2025-01-14',
-//   },
-//   {
-//     name: 'Blood_Test_Report.pdf',
-//     size: '530 KB',
-//     uploadedOn: '2025-01-10',
-//   },
-//   {
-//     name: 'Prescription.pdf',
-//     size: '240 KB',
-//     uploadedOn: '2025-01-14',
-//   },
-//   {
-//     name: 'Blood_Test_Report.pdf',
-//     size: '530 KB',
-//     uploadedOn: '2025-01-10',
-//   },
-//   {
-//     name: 'Prescription.pdf',
-//     size: '240 KB',
-//     uploadedOn: '2025-01-14',
-//   },
-//   {
-//     name: 'Blood_Test_Report.pdf',
-//     size: '530 KB',
-//     uploadedOn: '2025-01-10',
-//   },
-//   {
-//     name: 'Prescription.pdf',
-//     size: '240 KB',
-//     uploadedOn: '2025-01-14',
-//   },
-//   {
-//     name: 'Blood_Test_Report.pdf',
-//     size: '530 KB',
-//     uploadedOn: '2025-01-10',
-//   },
-//   {
-//     name: 'Prescription.pdf',
-//     size: '240 KB',
-//     uploadedOn: '2025-01-14',
-//   },
-//   {
-//     name: 'Blood_Test_Report.pdf',
-//     size: '530 KB',
-//     uploadedOn: '2025-01-10',
-//   },
-// ];
-
 const DocumentMaintainer = () => {
   const [fileName, setFileName] = useState('No file selected');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -95,11 +22,10 @@ const DocumentMaintainer = () => {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}`);
       const data = await res.json();
       console.log("Fetched documents: ", data);
-      // Ensure data is an array
       setDocuments(Array.isArray(data) ? data : []);
     } catch (error) {
       console.log("Error in fetching all documents: ", error);
-      setDocuments([]); // Set to empty array on error
+      setDocuments([]);
     } finally {
       setIsLoading(false);
     }
